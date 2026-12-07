@@ -1,0 +1,28 @@
+set WshShell = WScript.CreateObject("WScript.Shell")
+dim varHour, varInterval
+If WScript.Arguments.Count = 0 Then
+    varHour = 1
+    varInterval = 4
+End If
+If WScript.Arguments.Count = 1 Then
+    varHour = CInt(WScript.Arguments(0))
+    varInterval = 4
+End If
+If WScript.Arguments.Count >= 2 Then
+    varHour = CInt(WScript.Arguments(0))
+    varInterval = CInt(WScript.Arguments(1))
+End If
+StartTime = Now
+EndTime = DateAdd("h", varHour, StartTime)
+WScript.Echo "Beginning at " & StartTime & " estimated end time of: " & EndTime
+WScript.Echo "This will run " & varHour & " hour(s) and interval is every " & varInterval & " minutes."
+Do While Now < EndTime
+    WScript.Echo "Toggling ScrollLock at: " & Now & " estimated end time of: " & EndTime
+    WshShell.SendKeys "{SCROLLLOCK}"
+    WScript.Sleep 100
+    WshShell.SendKeys "{SCROLLLOCK}"
+    '); // Toggle Scroll Lock
+    WScript.Echo "Sleeping for " & varInterval & " minutes. Press Ctrl-C to exit."
+    WScript.Sleep (varInterval * 60 * 1000)
+Loop               ' or use this syntax
+WScript.Echo "Ended at: " & Now
