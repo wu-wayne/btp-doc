@@ -1,0 +1,6 @@
+@echo off
+if "%1" == "" (
+    start cmd.exe /c "color 27 & cscript.exe c:\local\scripts\ToggleScroll.vbs 4 4 //nologo"
+) else (
+    start cmd.exe /c "color 27 & cscript c:\local\scripts\ToggleScroll.vbs %1 4 //nologo"
+)
